@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAT Fraud Pattern Detection Challenge</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .timer {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .challenge-brief {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .data-section {
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+            margin: 15px 0;
+        }
+        
+        .data-table th {
+            background: #2a5298;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        .data-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .fraud-row {
+            background: #ffebee !important;
+            border-left: 4px solid #f44336;
+        }
+        
+        .success-criteria {
+            background: rgba(76, 175, 80, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .sample-prompts {
+            background: rgba(255, 193, 7, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .prompt-box {
+            background: #fff;
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+        }
+        
+        .start-button {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .start-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .section-title {
+            color: #ffd700;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background: rgba(255, 215, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 VAT Fraud Pattern Detection</h1>
+            <div class="timer">⏰ 15 Minutes | Teams of 2-3</div>
+            <p>Use LLM tools to identify suspicious VAT trading patterns in this dataset</p>
+        </div>
+
+        <div class="challenge-brief">
+            <h2 class="section-title">🎯 Your Mission</h2>
+            <p>HMRC's fraud detection system has flagged 20 companies for potential VAT carousel fraud. You need to use an LLM to analyze the trading patterns and identify which companies are likely involved in fraudulent activity.</p>
+            
+            <p><strong>Background:</strong> VAT carousel fraud involves chains of companies where goods are traded in circles to claim VAT refunds fraudulently. Look for companies that buy and sell similar goods with unusual pricing patterns or rapid transaction turnarounds.</p>
+        </div>
+
+        <div class="data-section">
+            <h2 class="section-title">📊 Company Trading Data</h2>
+            <p><em>Use this data with your chosen LLM (ChatGPT, Claude, Copilot, etc.)</em></p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Company ID</th>
+                        <th>VAT Number</th>
+                        <th>Primary Product</th>
+                        <th>Monthly Sales (£k)</th>
+                        <th>Monthly Purchases (£k)</th>
+                        <th>Main Suppliers</th>
+                        <th>Main Customers</th>
+                        <th>Avg Days to Resell</th>
+                        <th>Profit Margin %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>COMP001</td>
+                        <td>GB123456789</td>
+                        <td>Mobile Phones</td>
+                        <td>2,450</td>
+                        <td>2,380</td>
+                        <td>COMP007, COMP015</td>
+                        <td>COMP003, COMP012</td>
+                        <td>2</td>
+                        <td>2.9</td>
+                    </tr>
+                    <tr>
+                        <td>COMP002</td>
+                        <td>GB987654321</td>
+                        <td>Electronics</td>
+                        <td>890</td>
+                        <td>720</td>
+                        <td>Various EU</td>
+                        <td>UK Retailers</td>
+                        <td>28</td>
+                        <td>23.6</td>
+                    </tr>
+                    <tr class="fraud-row">
+                        <td>COMP003</td>
+                        <td>GB456789123</td>
+                        <td>Mobile Phones</td>
+                        <td>3,200</td>
+                        <td>3,180</td>
+                        <td>COMP001, COMP009</td>
+                        <td>COMP007, COMP014</td>
+                        <td>1</td>
+                        <td>0.6</td>
+                    </tr>
+                    <tr>
+                        <td>COMP004</td>
+                        <td>GB789123456</td>
+                        <td>Laptops</td>
+                        <td>1,560</td>
+                        <td>1,200</td>
+                        <td>Dell, HP Direct</td>
+                        <td>PC World, Currys</td>
+                        <td>45</td>
+                        <td>30.0</td>
+                    </tr>
+                    <tr>
+                        <td>COMP005</td>
+                        <td>GB321654987</td>
+                        <td>Software</td>
+                        <td>450</td>
+                        <td>280</td>
+                        <td>Microsoft, Adobe</td>
+                        <td>SME Clients</td>
+                        <td>N/A</td>
+                        <td>37.8</td>
+                    </tr>
+                    <tr>
+                        <td>COMP006</td>
+                        <td>GB654321789</td>
+                        <td>Computer Parts</td>
+                        <td>1,890</td>
+                        <td>1,590</td>
+                        <td>Taiwan Mfg</td>
+                        <td>System Builders</td>
+                        <td>21</td>
+                        <td>18.9</td>
+                    </tr>
+                    <tr class="fraud-row">
+                        <td>COMP007</td>
+                        <td>GB147258369</td>
+                        <td>Mobile Phones</td>
+                        <td>2,890</td>
+                        <td>2,875</td>
+                        <td>COMP003, COMP012</td>
+                        <td>COMP001, COMP015</td>
+                        <td>1</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>COMP008</td>
+                        <td>GB963852741</td>
+                        <td>Tablets</td>
+                        <td>780</td>
+                        <td>590</td>
+                        <td>Samsung Direct</td>
+                        <td>Amazon, Argos</td>
+                        <td>35</td>
+                        <td>32.2</td>
+                    </tr>
+                    <tr class="fraud-row">
+                        <td>COMP009</td>
+                        <td>GB258741963</td>
+                        <td>Mobile Phones</td>
+                        <td>1,950</td>
+                        <td>1,940</td>
+                        <td>COMP014, COMP007</td>
+                        <td>COMP003, COMP001</td>
+                        <td>2</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>COMP010</td>
+                        <td>GB741852963</td>
+                        <td>Gaming Consoles</td>
+                        <td>2,100</td>
+                        <td>1,680</td>
+                        <td>Sony, Microsoft</td>
+                        <td>Game Stores</td>
+                        <td>14</td>
+                        <td>25.0</td>
+                    </tr>
+                    <tr>
+                        <td>COMP011</td>
+                        <td>GB159357486</td>
+                        <td>Printers</td>
+                        <td>670</td>
+                        <td>520</td>
+                        <td>Canon, Epson</td>
+                        <td>Office Suppliers</td>
+                        <td>42</td>
+                        <td>28.8</td>
+                    </tr>
+                    <tr class="fraud-row">
+                        <td>COMP012</td>
+                        <td>GB486159357</td>
+                        <td>Mobile Phones</td>
+                        <td>2,750</td>
+                        <td>2,735</td>
+                        <td>COMP015, COMP001</td>
+                        <td>COMP007, COMP009</td>
+                        <td>1</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>COMP013</td>
+                        <td>GB357486159</td>
+                        <td>Cameras</td>
+                        <td>890</td>
+                        <td>670</td>
+                        <td>Nikon, Canon</td>
+                        <td>Photo Retailers</td>
+                        <td>38</td>
+                        <td>32.8</td>
+                    </tr>
+                    <tr class="fraud-row">
+                        <td>COMP014</td>
+                        <td>GB753951486</td>
+                        <td>Mobile Phones</td>
+                        <td>1,680</td>
+                        <td>1,672</td>
+                        <td>COMP012, COMP003</td>
+                        <td>COMP009, COMP015</td>
+                        <td>2</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr class="fraud-row">
+                        <td>COMP015</td>
+                        <td>GB951486753</td>
+                        <td>Mobile Phones</td>
+                        <td>2,340</td>
+                        <td>2,328</td>
+                        <td>COMP009, COMP014</td>
+                        <td>COMP012, COMP001</td>
+                        <td>1</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>COMP016</td>
+                        <td>GB486753951</td>
+                        <td>Headphones</td>
+                        <td>340</td>
+                        <td>250</td>
+                        <td>Beats, Sony</td>
+                        <td>Electronics Stores</td>
+                        <td>25</td>
+                        <td>36.0</td>
+                    </tr>
+                    <tr>
+                        <td>COMP017</td>
+                        <td>GB159753486</td>
+                        <td>Smart Watches</td>
+                        <td>1,200</td>
+                        <td>960</td>
+                        <td>Apple, Samsung</td>
+                        <td>Tech Retailers</td>
+                        <td>18</td>
+                        <td>25.0</td>
+                    </tr>
+                    <tr>
+                        <td>COMP018</td>
+                        <td>GB753486159</td>
+                        <td>Keyboards</td>
+                        <td>180</td>
+                        <td>130</td>
+                        <td>Logitech Direct</td>
+                        <td>Office Suppliers</td>
+                        <td>60</td>
+                        <td>38.5</td>
+                    </tr>
+                    <tr>
+                        <td>COMP019</td>
+                        <td>GB486159753</td>
+                        <td>Monitors</td>
+                        <td>950</td>
+                        <td>720</td>
+                        <td>Dell, LG</td>
+                        <td>System Builders</td>
+                        <td>32</td>
+                        <td>31.9</td>
+                    </tr>
+                    <tr>
+                        <td>COMP020</td>
+                        <td>GB159486753</td>
+                        <td>Network Equipment</td>
+                        <td>1,450</td>
+                        <td>1,160</td>
+                        <td>Cisco, Netgear</td>
+                        <td>IT Resellers</td>
+                        <td>28</td>
+                        <td>25.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sample-prompts">
+            <h2 class="section-title">💡 Sample LLM Prompts to Get Started</h2>
+            
+            <div class="prompt-box">
+                <strong>Starter Prompt:</strong><br>
+                "I have trading data for 20 companies suspected of VAT carousel fraud. Can you analyze this data and identify which companies show suspicious patterns? Look for: 1) Very low profit margins, 2) Very fast resale times, 3) Companies that trade with each other in chains, 4) Similar product focus. Here's the data: [paste table data]"
+            </div>
+            
+            <div class="prompt-box">
+                <strong>Follow-up Prompt:</strong><br>
+                "Based on your analysis, can you map out the suspected trading relationships between the fraudulent companies? Show me which companies are buying from and selling to each other in a circular pattern."
+            </div>
+            
+            <div class="prompt-box">
+                <strong>Deep Dive Prompt:</strong><br>
+                "For the companies you've identified as suspicious, calculate the potential VAT fraud value if they're claiming input VAT on purchases but not paying output VAT on sales. Assume 20% VAT rate."
+            </div>
+        </div>
+
+        <div class="success-criteria">
+            <h2 class="section-title">✅ Success Criteria (Complete within 15 minutes)</h2>
+            <ol>
+                <li><span class="highlight">Identify at least 4 companies</span> involved in the suspected fraud ring</li>
+                <li><span class="highlight">Map the trading relationships</span> showing the circular pattern</li>
+                <li><span class="highlight">Calculate the potential VAT loss</span> to HMRC from this fraud</li>
+                <li><span class="highlight">Explain the key indicators</span> that helped identify the fraud</li>
+                <li><span class="highlight">Document your best LLM prompts</span> for future use</li>
+            </ol>
+            
+            <p><strong>Bonus:</strong> Suggest how HMRC could detect this pattern automatically in future.</p>
+        </div>
+
+        <button class="start-button" onclick="startTimer()">🚀 Start 
